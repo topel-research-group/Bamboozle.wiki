@@ -15,7 +15,7 @@ SAMtools is used for converting SAM files to BAM files if FASTQ files are provid
 The sorted BAM files will be input to the BCFtools step. This step will run bcftools mpileup, which generates genotype likelihoods, bcftools call for SNP calling and bcftools filter to filter the results. 
 
 ### SnpEff  
-This step includes annotating the results from the SNP calling in previous step, effect prediction and optional GFF parsing. This step will output bgzipped vcf files. [SnpEff](http://snpeff.sourceforge.net/SnpEff_manual.html#cmdline) will also give you a summary of the results in a html file. Options for running the program can be specified using the `--snpeff` flag, for more information about the flag, visit the [Manual](https://github.com/topel-research-group/Pipeline_vilma/wiki/Manual) page.     
+This step includes annotating the results from the SNP calling in previous step, effect prediction and optional GFF parsing. This step will output bgzipped vcf files. [SnpEff](http://snpeff.sourceforge.net/SnpEff_manual.html#cmdline) will also give you a summary of the results in a html file. Options for running the program can be specified using the `--snpeff` flag, for more information about the flag, visit the [Manual](https://github.com/topel-research-group/Bamboozle/wiki/Manual) page.     
 
 ### SnpSift  
 Optional step. This step will filter the vcf output from previous step and make a text summary, possibly viewed in excel or similar. 
@@ -24,10 +24,10 @@ Optional step. This step will filter the vcf output from previous step and make 
 There are currently two ways to calculate Fst.   
 
 ### ANGSD  
-Using [ANGSD](https://github.com/ANGSD/angsd), a software useful for analysing low and medium depth of next generation sequencing data. This step uses BAM files from the SAMtools step as input and calculates genotype likelihood to use for the Fst statistics. The input BAM files can be GFF parsed using the gff and feature flag. The window size and step size is selected using flags. This script will give you a table and a csv file with the name of the contigs, midposition and the Fst value and a plot summarising the results. [Example.](https://github.com/topel-research-group/Pipeline_vilma/wiki/Examples)   
+Using [ANGSD](https://github.com/ANGSD/angsd), a software useful for analysing low and medium depth of next generation sequencing data. This step uses BAM files from the SAMtools step as input and calculates genotype likelihood to use for the Fst statistics. The input BAM files can be GFF parsed using the gff and feature flag. The window size and step size is selected using flags. This script will give you a table and a csv file with the name of the contigs, midposition and the Fst value and a plot summarising the results. [Example.](https://github.com/topel-research-group/Bamboozle/wiki/Examples)   
 
 ### VCFtools  
 The other option uses [VCFtools](https://vcftools.github.io) --weir-fst-pop. This script takes the output from the SnpEff step and uses the bgzipped vcf files as input. If the GFF parser is used in previous step the input to this script is specified using the feature flag. Sliding window can be performed by using the window size and step size flags. The output is a table and a csv file with name of contig, position and Fst value and a plot of the results.   
 
 ### Interactive plot
-The script [make_plot.py](https://github.com/topel-research-group/Pipeline_vilma/blob/master/scripts/make_plot.py) uses [Highcharts](https://www.highcharts.com/) to make an interactive plot of a selected contig. This script takes the csv file from either ANGSD or VCFtools and plots the specified contig. A printed example is shown [here](https://github.com/topel-research-group/Pipeline_vilma/wiki/Examples). 
+The script [make_plot.py](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/make_plot.py) uses [Highcharts](https://www.highcharts.com/) to make an interactive plot of a selected contig. This script takes the csv file from either ANGSD or VCFtools and plots the specified contig. A printed example is shown [here](https://github.com/topel-research-group/Bamboozle/wiki/Examples). 
