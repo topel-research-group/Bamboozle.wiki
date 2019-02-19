@@ -1,0 +1,124 @@
+## Manuals    
+* [vilmas_pipeline](#vilmas_pipeline)  
+* [angsd_fst](#angsd_fst)  
+* [vcftools_fst](#vcftools_fst)  
+* [make_plot](#make_plot)  
+
+## vilmas_pipeline  
+
+### Usage  
+**vilmas_pipeline** [--ref REF] [--forward FASTQ FILE] [--reverse FASTQ FILE] [--bamfile BAMFILE] [--sortbam SORTED BAMFILE] [--gff GFF] [--feature FEATURE] [--contigsizes FILE] [-t THREADS] [--snpeff] [--snpsift] [--clean] [--done]  
+
+### Description  
+A pipeline that performs bioinformatic analysis including SNP calling, effect prediction and GFF parsing of FASTQ or BAM files.  
+
+### Optional arguments:
+```
+-h/--help                   Show help message and exit.  
+
+-f/--ref <FASTA FILE>       Reference file in FASTA format, required.  
+
+-F/--forward <FASTQ FILE>   Path to forward FASTQ file/files.   
+ 
+-R/--reverse <FASTQ FILE>   Path to reverse FASTQ file/files.  
+
+-b/--bamfile <BAMFILE>      Path to BAM file.  
+
+--sortbam <SORTED BAMFILE>  Path to sorted BAM file. The program assumes that the file 
+                            name include "*sorted.bam". If used, the program skips 
+                            the sorting step and jumps to BCFtools for SNPcalling.
+
+--gff <GFF>                 GFF file.  
+
+--feature <string>          Name of feature for GFF parser, e.g. --feature exon.  
+
+--contigsizes <FILE>        The chrom/contig sizes file should be tab delimited and 
+                            structured as follows: <chromName><TAB><chromSize>  
+ 
+-t/--threads <int>          Number of threads. 
+
+-e/--snpeff <argument>      Input options for SnpEff, without the '-' before, if the flag 
+                            is used but no argument is given the program will 
+                            run SnpEff without any options. Otherwise (flag not used): -
+                            no-downstream -no-upstream -no-intron -no-intergenic -classic. 
+                            See manual for SnpEff for options.
+
+-s/--snpsift                Run SnpSift, gives a summary of SnpEff results in text format.  
+ 
+-r/--clean                  Removes the SAM and BAM files but leaves the sorted BAM files.  
+
+-p/--done                   Add an empty file to mark the directory as done.  
+``` 
+## Utility scripts  
+Additional scripts to the pipeline that can be used to calculate Fst and plot the results.  
+
+## angsd_fst    
+
+### Usage  
+**angsd_fst.py** [--pop1 POP1] [--pop2 POP2] [--ref REFERENCE] [--gff GFF] [--feature FEATURE] [--window WINDOWSIZE] [--step STEPSIZE] [--clean]  
+
+### Description  
+Fst statistics using BAM file from the SAMtools step as input. Uses genotype likelihoods to calculate Fst values, preferred if coverage is low or medium.     
+
+### Optional arguments:
+```
+-h/--help                 Show help message and exit.
+
+-1/--pop1 <DIRECTORY>     Path to population 1 input directory.
+
+-2/--pop2 <DIRECTORY>     Path to population 2 input directory.
+
+-f/--ref <FASTA FILE>     Reference file in FASTA format, required.
+
+--gff <GFF>               GFF file.  
+
+--feature <string>        Name of feature for GFF parser, e.g. --feature exon.  
+
+-w/--window <int>         Size of window.
+
+-s/--step <int>           Size of step.
+
+-c/--clean                Remove tmp files.
+``` 
+## vcftools_fst    
+
+### Usage  
+**vcftools_fst.py** [--pop1 POP1] [--pop2 POP2] [--feature] [--clean] 
+
+### Description  
+Fst statistics using VCFtools **--weir-fst-pop** takes vcf files from the SnpEff step as input.   
+ 
+### Optional arguments:
+```
+-h/--help                 Show help message and exit.
+
+-1/--pop1 <DIRECTORY>     Path to population 1 input directory.
+
+-2/--pop2 <DIRECTORY>     Path to population 2 input directory.
+
+--feature <string>        Name of GFF feature if GFF parser was used in previous 
+                          step and you want to specifically calculate 
+                          Fst on the parsed vcf files.  
+
+-w/--window <int>         Size of window.  
+
+-s/--step <int>           Size of step.  
+
+-c/--clean                Remove tmp files.
+``` 
+## make_plot  
+
+### Usage  
+**make_plot.py** [--inputfile INPUTFILE] [--grep CONTIGNAME]  
+
+### Description  
+Makes an interactive plot of either the ANGSD csv results or the VCFtools csv results by specifying the contig you want to plot. Outputs a html file.  
+
+### Optional arguments:
+```
+-h/--help                 Show help message and exit.    
+                                  
+-i/--inputfile <CSV>      Path to csv input file.      
+                                    
+-g/--grep <string>        Name of contig name (in quotation marks) that you want to plot.
+``` 
