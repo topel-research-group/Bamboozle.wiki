@@ -30,4 +30,16 @@ Using [ANGSD](https://github.com/ANGSD/angsd), a software useful for analysing l
 The other option uses [VCFtools](https://vcftools.github.io) --weir-fst-pop. This script takes the output from the SnpEff step and uses the bgzipped vcf files as input. If the GFF parser is used in previous step the input to this script is specified using the feature flag. Sliding window can be performed by using the window size and step size flags. The output is a table and a csv file with name of contig, position and Fst value and a plot of the results.   
 
 ### Interactive plot
-The script [make_plot.py](https://github.com/topel-research-group/Bamboozle/blob/master/vilmas_pipeline/scripts/make_plot.py) uses [Highcharts](https://www.highcharts.com/) to make an interactive plot of a selected contig. This script takes the csv file from either ANGSD or VCFtools and plots the specified contig. A printed example is shown [here](https://github.com/topel-research-group/Bamboozle/wiki/Examples). 
+The script [make_plot.py](https://github.com/topel-research-group/Bamboozle/blob/master/vilmas_pipeline/scripts/make_plot.py) uses [Highcharts](https://www.highcharts.com/) to make an interactive plot of a selected contig. This script takes the csv file from either ANGSD or VCFtools and plots the specified contig. A printed example is shown [here](https://github.com/topel-research-group/Bamboozle/wiki/Examples).  
+
+|Program/Tool|Using|Version|Command|
+|---|---|---|---|
+|Bowtie2|bowtie2-build <br/> bowtie2|Bowtie2/v2.3.3.1|`bowtie2-build [SKELETONEMA_REFERENCE_GENOME] [BASE]` <br/> `bowtie2 -p [THREADS] --no-unal --very-sensitive –x base -1 [FILE1] -2 [FILE2]  -S [SAM_FILE]`|
+|SAMtools|samtools view <br/> samtools sort <br/> samtools index|SAMtools/v1.9| `samtools view -@ [THREADS] -Sb [SAM_FILE] > [BAMFILE]` <br/> `samtools sort -@ [THREADS] [BAM_FILE] –o [SORT_BAM_OUT]` <br/> `samtools index [SORTED_BAM_OUT] [SORTED_BAM_BAI]`|
+|BCFtools|mpileup<br/>call<br/>filter|BCFtools/v1.9|`bcftools mpileup --threads [THREADS] -Ou -f [REF] [SORTED_BAM_FILE] | bcftools call --threads [THREADS] -Ou -mv \ | bcftools filter -s LowQual -e 'QUAL<20' -Oz -o [OUTPUT-FILE]`| 
+|SnpEff|Annotation|snpEff/v.4.3t|`snpEff [OPTIONS] [BCFTOOLS_OUTPUT] > [SNPEFF_OUTPUT]`
+|SnpSift|Filtering|snpEff/v.4.3t|`java -jar /usr/local/packages/snpEff/SnpSift.jar extractFields -e "." -s "," [SNPEFF_OUTPUT] CHROM POS "EFF[*].GENE" REF ALT QUAL DP AF "EFF[*].EFFECT" "EFF[*].AA" "EFF[*].FUNCLASS" > [SNPSIFT_OUTPUT]`
+|GFF parser|Bedtools <br/> gffutils|Bedtools2/v2.27.1 <br/> gffutils/v0.9|	
+|Plots|matplotlib.pyplot <br/> Highcharts|Highcharts/v6.2.0|`pandas_fst.py` <br/> `make_plot.py`|	
+|ANGSD|FST analysi|sangsd/v0.918|`angsd_fst.py`|	
+|VCFtools|FST analysis|VCFtools/v0.1.13|`vcftools_fst.py`|	
