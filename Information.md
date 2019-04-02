@@ -40,7 +40,7 @@ ___
 |BCFtools|mpileup<br/>call<br/>filter|BCFtools/v1.9|<code>bcftools mpileup --threads [THREADS] -Ou -f [REF] [SORTED_BAM_FILE] &#124; bcftools call --threads [THREADS] -Ou -mv &#124; bcftools filter -s LowQual -e 'QUAL<20' -Oz -o [OUTPUT-FILE]</code>| 
 |SnpEff|Annotation|snpEff/v.4.3t|`snpEff [OPTIONS] [BCFTOOLS_OUTPUT] > [SNPEFF_OUTPUT]`|
 |SnpSift|Filtering|snpEff/v.4.3t|`java -jar /usr/local/packages/snpEff/SnpSift.jar extractFields -e "." -s "," [SNPEFF_OUTPUT] CHROM POS "EFF[*].GENE" REF ALT QUAL DP AF "EFF[*].EFFECT" "EFF[*].AA" "EFF[*].FUNCLASS" > [SNPSIFT_OUTPUT]`|
-|GFF parser|Bedtools <br/> gffutils|Bedtools2/v2.27.1 <br/> gffutils/v0.9|`vilmas_pipeline.py`<br/>`angsd_fst.py|	
+|GFF parser|Bedtools <br/> gffutils|Bedtools2/v2.27.1 <br/> gffutils/v0.9|`vilmas_pipeline.py`<br/>`angsd_fst.py`|	
 |Plots|matplotlib.pyplot <br/> Highcharts|Highcharts/v6.2.0|`pandas_fst.py` <br/> `make_plot.py`|	
 |ANGSD|FST analysis|angsd/v0.918|`angsd_fst.py`|	
 |VCFtools|FST analysis|VCFtools/v0.1.13|`vcftools_fst.py`|	
