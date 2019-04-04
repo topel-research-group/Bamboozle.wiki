@@ -83,7 +83,7 @@ Fst statistics using BAM file from the SAMtools step as input. Uses genotype lik
 ## vcftools_fst    
 
 ### Usage  
-**vcftools_fst.py** [--pop1 POP1] [--pop2 POP2] [--feature] [--clean] 
+**vcftools_fst.py** [--pop1 POP1] [--pop2 POP2] [--feature] [-w WINDOW] [-s STEP] [--clean] 
 
 ### Description  
 Fst statistics using VCFtools **--weir-fst-pop** takes vcf files from the SnpEff step as input.   
@@ -122,3 +122,45 @@ Makes an interactive plot of either the ANGSD csv results or the VCFtools csv re
                                     
 -g/--grep <string>        Name of contig name (in quotation marks) that you want to plot.
 ``` 
+
+## make_plot_wholefile_3col  
+
+### Usage  
+**make_plot_wholefile_3col.py** [--inputfile INPUTFILE] [--yaxis COLUMNNAME]  
+
+### Description  
+This script makes a highcharts plot of the file provided.
+The input file should be a csv file with headers "CHROM,POS,VALUE"
+If the file is big use the `make_plot.py` utility script instead 
+by using the same input file but only plotting a selected contig.  
+Or big files can be plotted using the `pandas_fst_plot.py` (a non-interactive plot). 
+
+### Optional arguments:
+```
+-h/--help                 Show help message and exit.    
+                                  
+-i/--inputfile <CSV>      Path to csv input file.      
+                                    
+-y/--yaxis <COLUMNNAME>   Name of the column in the csv file that will be the values in the
+                          y axis in the plot.  
+``` 
+
+### pandas_fst_plot  
+ 
+### Usage  
+**pandas_fst_plot.py** [--inputfile INPUTFILE] [--yaxis COLUMNNAME]  
+
+### Description  
+Makes a plot using pandas and matplotlib.pyplot. 
+Input file should be csv with headers:
+CHROM,POS,VALUE
+
+### Optional arguments:   
+```
+-h/--help                 Show help message and exit.    
+                                  
+-i/--inputfile <CSV>      Path to csv input file.      
+
+-y/--yaxis <COLUMNNAME>   Name of the column in the csv file that will be the values in the
+                          y axis in the plot.  
+```    
