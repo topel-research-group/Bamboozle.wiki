@@ -3,6 +3,8 @@
 * [angsd_fst](#angsd_fst)  
 * [vcftools_fst](#vcftools_fst)  
 * [make_plot](#make_plot)  
+* [make_plot_wholefile_3col](#make_plot_wholefile_3col)  
+* [pandas_fst_plot](#pandas_fst_plot)  
 
 ## vilmas_pipeline  
 
