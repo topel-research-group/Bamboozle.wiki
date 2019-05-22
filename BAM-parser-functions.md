@@ -50,6 +50,9 @@ Optional flags:
 * `-t` - set the base threshold used to assess deletions (default: 20x)
   * **Note - this has not been extensively tested, so use with caution**
 
+Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
+
 ## `--deletion2`
 **Identify deletions and combine adjacent positions into discrete events**
 
@@ -60,6 +63,9 @@ Optional flags:
 * `-v` - verbose output
 * `-t` - set the base threshold used to assess deletions (default: 20x)
   * **Note - this has not been extensively tested, so use with caution**
+
+Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
 
 ## `--deletion3`
 **Identify deletions and only report events resulting in a frameshift**
@@ -72,6 +78,9 @@ Optional flags:
 * `-t` - set the base threshold used to assess deletions (default: 20x)
   * **Note - this has not been extensively tested, so use with caution**
 
+Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
+
 ## `--deletionx`
 **Identify deletions occurring within exons, when provided with a .bed file of exons**
 
@@ -82,6 +91,9 @@ Optional flags:
 * `-v` - verbose output
 * `-t` - set the base threshold used to assess deletions (default: 20x)
   * **Note - this has not been extensively tested, so use with caution**
+
+Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
 
 ## `--homohetero`
 **Compare coverage between a deletion and the previous position, to try and determine whether the deletion is homozygous or heterozygous**
@@ -95,6 +107,7 @@ Optional flags:
   * **Note - this has not been extensively tested, so use with caution**
 
 Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
 * This currently generates an (automatically-deleted) intermediate file
 
 ## `--median`
@@ -107,7 +120,13 @@ Notes:
 Optional flags:
 * `-c` - will report statistics for the specified contig only
 
+Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
+
 ## `--long_coverage`
 **Identify the longest stretch in a given contig which has coverage between two specified limits**
 
 `bamboozle.py --long_coverage <INPUT> -c <CONTIG> -l <LOWER LIMIT> <UPPER LIMIT>`
+
+Notes:
+* Requires a version of [samtools](http://www.htslib.org/) which supports `samtools depth -aa`
