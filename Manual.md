@@ -28,7 +28,8 @@ A pipeline that performs bioinformatic analysis including SNP calling, effect pr
 
 --sortbam <SORTED BAMFILE>  Path to sorted BAM file. The program assumes that the file 
                             name include "*sorted.bam". If used, the program skips 
-                            the sorting step and jumps to BCFtools for SNPcalling.
+                            the sorting step and jumps to BCFtools for SNPcalling. Or 
+                            input to bamparser.
 
 --gff <GFF>                 GFF file.  
 
