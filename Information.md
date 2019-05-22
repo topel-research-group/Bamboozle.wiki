@@ -30,7 +30,7 @@ Using [ANGSD](https://github.com/ANGSD/angsd), a software useful for analysing l
 The other option uses [VCFtools](https://vcftools.github.io) --weir-fst-pop. This script takes the output from the SnpEff step and uses the bgzipped vcf files as input. If the GFF parser is used in previous step the input to this script is specified using the feature flag. Sliding window can be performed by using the window size and step size flags. The output is a table and a csv file with name of contig, position and Fst value and a plot of the results.   
 
 ### Interactive plot
-The script [make_plot.py](https://github.com/topel-research-group/Bamboozle/blob/master/bamboozle/scripts/make_plot.py) uses [Highcharts](https://www.highcharts.com/) to make an interactive plot of a selected contig. This script takes the csv file from either ANGSD or VCFtools and plots the specified contig. A printed example is shown [here](https://github.com/topel-research-group/Bamboozle/wiki/Examples).  
+The script [make_plot.py](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/make_plot.py) uses [Highcharts](https://www.highcharts.com/) to make an interactive plot of a selected contig. This script takes the csv file from either ANGSD or VCFtools and plots the specified contig. A printed example is shown [here](https://github.com/topel-research-group/Bamboozle/wiki/Examples).  
 ___   
 
 |Program/Tool|Using|Version|Command/Script|
