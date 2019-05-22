@@ -9,10 +9,10 @@
 ## Bamboozle  
 
 ### Usage  
-**bamboozle.py** [--ref REF] [--forward FASTQ FILE] [--reverse FASTQ FILE] [--bamfile BAMFILE] [--sortbam SORTED BAMFILE] [--gff GFF] [--feature FEATURE] [--contigsizes FILE] [-t THREADS] [--snpeff] [--snpsift] [--clean] [--done]  
+**bamboozle.py** [--ref REF] [--forward FASTQ FILE] [--reverse FASTQ FILE] [--bamfile BAMFILE] [--sortbam SORTED BAMFILE] [--gff GFF] [--feature FEATURE] [--contigsizes FILE] [-t THREADS] [--snpeff] [--snpsift] [--clean] [--done] [--bamparse] [--coverage] [--consensus] [--zero] [--deletion1] [--deletion2] [--deletion3] [--deletionx] [--homohetero] [--median] [--long_coverage] [--complex] [--simple] [--contig CONTIG] [--threshold [THRESHOLD]] [--range RANGE] [--mutations MUTATIONS] [--exons EXONS] [--limits LIMITS LIMITS] [--verbose]  
 
 ### Description  
-A pipeline that performs bioinformatic analysis including SNP calling, effect prediction and GFF parsing of FASTQ or BAM files.  
+A pipeline that performs bioinformatic analysis including SNP calling, effect prediction, GFF parsing and BAM parsing of FASTQ or BAM files.  
 
 ### Optional arguments:
 ```
@@ -50,7 +50,65 @@ A pipeline that performs bioinformatic analysis including SNP calling, effect pr
 -r/--clean                  Removes the SAM and BAM files but leaves the sorted BAM files.  
 
 -p/--done                   Add an empty file to mark the directory as done.  
+
+
+Bamparser:
+
+--bamparse                  Run bamparser
+
+--coverage                  Print a statistic for what percentage of bases in an
+                            assembly have >=Nx coverage
+
+--consensus                 Extract the consensus sequence of aligned reads from a
+                            specific region of the reference sequence (WIP)
+
+--zero                      Find areas of zero coverage and print the reference
+                            sequence, along with a GC percentage
+
+--deletion1                 Find deletions
+
+--deletion2                 Find deletion events
+
+--deletion3                 Find frameshift deletion events
+
+--deletionx                 Find deletions occurring within exons
+
+--homohetero                Attempt to determine whether a deletion is homozygous
+                            or heterozygous
+
+--median                    Find regions differing from contig median by +/- 50%,
+                            or just contig medians
+
+--long_coverage             Find the longest region between given coverage limits
+                            for a given contig
+
+--complex                   Print full bed output for median
+
+--simple                    Print median coverage only for median
+
+-c CONTIG, --contig CONTIG  Gives per-contig coverage stats
+  
+-d [THRESHOLD], --threshold [THRESHOLD]
+                            Threshold for calculating coverage percentage; default
+                            20
+  
+-a RANGE, --range RANGE     somethingsomsing
+  
+-m MUTATIONS, --mutations MUTATIONS
+                            List of mutation events; currently requires output
+                            from bamboozle deletion function
+  
+-x EXONS, --exons EXONS
+                            Bed file containing exon coordinates (0-based); -m
+                            also required
+  
+-l LIMITS LIMITS, --limits LIMITS LIMITS
+                            Specify lower and upper limits for long_coverage
+                            function; two arguments required
+  
+-v, --verbose               Be more verbose
 ``` 
+
 ## Utility scripts  
 Additional scripts to the pipeline that can be used to calculate Fst and plot the results.  
 
