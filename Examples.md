@@ -1,7 +1,7 @@
 ## Using the program  
 # Example 1
 **Input:** FASTQ files  
-`vilmas_pipeline.py --ref Reference.fst --forward *R1*fastq.gz --reverse *R2*fastq.gz --snpsift --clean`  
+`bamboozle.py --ref Reference.fst --forward *R1*fastq.gz --reverse *R2*fastq.gz --snpsift --clean`  
 * `--ref` Reference in FASTA format  
 * `--forward` Forward reads  
 * `--reverse` Reverse reads  
@@ -36,7 +36,7 @@ The tooltip shows the position and Fst value when hovering over a specific colum
 
 # Example 2
 **Input:** BAM files  
-`vilmas_pipeline.py --ref Reference.fst --bamfile *.bam --clean`  
+`bamboozle.py --ref Reference.fst --bamfile *.bam --clean`  
 * `--ref` Reference in FASTA format  
 * `--bamfile` BAM files as input, the program will skip the Bowtie2 step  
 * `--clean` Removes tmp files and SAM files but keeps the sorted BAM files
