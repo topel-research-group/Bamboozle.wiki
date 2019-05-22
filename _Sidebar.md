@@ -4,6 +4,7 @@
 ### Usage  
 * [Manual](https://github.com/topel-research-group/Bamboozle/wiki/Manual)  
 * [Examples](https://github.com/topel-research-group/Bamboozle/wiki/Examples)  
+* [BAM parsing](https://github.com/topel-research-group/Bamboozle/wiki/BAM-parser-functions)
 
 ### Information  
 * [Description](https://github.com/topel-research-group/Bamboozle/wiki/Information)
