@@ -1,5 +1,5 @@
 ## Manuals    
-* [Bamboozley](#Bamboozle)  
+* [Bamboozle](#Bamboozle)  
 * [angsd_fst](#angsd_fst)  
 * [vcftools_fst](#vcftools_fst)  
 * [make_plot](#make_plot)  
