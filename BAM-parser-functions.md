@@ -1,7 +1,8 @@
 # Functions for obtaining statistics from BAM files
 **While a sorted BAM file (**`--sortbam <SORTED BAM>`**) is the preferred input for these functions, they will also accept:**
 * **An unsorted BAM file (**`-b <UNSORTED BAM>`**)**
-* **A combination of a reference and forward/reverse reads (**`-f <REFERENCE> -F <FORWARD READS> -R <REVERSE READS>`**)**
+* **A combination of a reference and forward/reverse reads  
+(**`-f <REFERENCE> -F <FORWARD READS> -R <REVERSE READS>`**)**
 
 **In the scripts below, all three of the above options will be collectively referred to as** `<INPUT>`
 
