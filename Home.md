@@ -1,4 +1,4 @@
-**This is a pipeline that performs bioinformatic analysis including SNP calling, effect prediction and GFF parsing of FASTQ or BAM files.**  
+**This is a pipeline that performs bioinformatic analysis including SNP calling, effect prediction, GFF parsing and BAM parsing of FASTQ or BAM files.**  
 ***  
 ## Quick Navigation  
 |Description|Manual|Examples|
