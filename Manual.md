@@ -9,7 +9,7 @@
 ## Bamboozle  
 
 ### Usage  
-**bamboozle.py** [--ref REF] [--forward FASTQ FILE] [--reverse FASTQ FILE] [--bamfile BAMFILE] [--sortbam SORTED BAMFILE] [--gff GFF] [--feature FEATURE] [--contigsizes FILE] [-t THREADS] [--snpeff] [--snpsift] [--clean] [--done] [--bamparse] [--coverage] [--consensus] [--zero] [--deletion1] [--deletion2] [--deletion3] [--deletionx] [--homohetero] [--median] [--long_coverage] [--complex] [--simple] [--contig CONTIG] [--threshold [THRESHOLD]] [--range RANGE] [--mutations MUTATIONS] [--exons EXONS] [--limits LIMITS LIMITS] [--verbose]  
+**bamboozle.py** [--ref REF] [--forward FASTQ FILE] [--reverse FASTQ FILE] [--bamfile BAMFILE] [--sortbam SORTED BAMFILE] [--gff GFF] [--feature FEATURE] [--contigsizes FILE] [-t THREADS] [--snpeff] [--snpsift] [--clean] [--done] [--coverage] [--consensus] [--zero] [--deletion1] [--deletion2] [--deletion3] [--deletionx] [--homohetero] [--median] [--long_coverage] [--complex] [--simple] [--contig CONTIG] [--threshold [THRESHOLD]] [--range RANGE] [--mutations MUTATIONS] [--exons EXONS] [--limits LIMITS LIMITS] [--verbose]  
 
 ### Description  
 A pipeline that performs bioinformatic analysis including SNP calling, effect prediction, GFF parsing and BAM parsing of FASTQ or BAM files.  
@@ -53,8 +53,6 @@ A pipeline that performs bioinformatic analysis including SNP calling, effect pr
 
 
 Bamparser:
-
---bamparse                  Run bamparser
 
 --coverage                  Print a statistic for what percentage of bases in an
                             assembly have >=Nx coverage
