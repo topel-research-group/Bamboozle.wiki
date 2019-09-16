@@ -106,6 +106,19 @@ Bamparser:
                             function; two arguments required
   
 -v, --verbose               Be more verbose
+
+
+BarcodeSearch:
+
+--barcode             Search the input (sorted) BAM files for suitable
+                      barcode regions
+--window_size WINDOW_SIZE
+                      Window size for barcode search
+--primer_size PRIMER_SIZE
+                      Desired size of conserved regions at beginning and end
+                      of barcode
+-o OUTFILE, --outfile OUTFILE
+                      Output filename
 ``` 
 
 ## Utility scripts  
