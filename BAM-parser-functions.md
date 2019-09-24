@@ -9,11 +9,13 @@
 ## `--coverage`
 **Print a statistic for what percentage of bases in an assembly have ≥Nx coverage**  
 
-`bamboozle.py --coverage <INPUT> [-c <CONTIG>] [-d <THRESHOLD>] [-v]`
+`bamboozle.py --coverage <INPUT> [-c <CONTIG>] [-d <THRESHOLD>] [-o <OUTFILE>] [--gff <GFF>] [-v]`
 
 Optional flags:
 * `-c` - will report the statistic for the specified contig only
 * `-d` - defines the threshold above which to report bases (by default, this function reports the percentage of bases with ≥20x coverage)
+* `-o` - if an output file is specified, a BED file of all windows above the coverage threshold will be generated
+* `--gff` - if a GFF file is specified in addition to the output file, labels will be added to the BED file identifying any gene models overlapping the high-coverage windows (this flag will cause an error without `-o`)
 * `-v` - verbose output
 
 Notes:
