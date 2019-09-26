@@ -9,8 +9,9 @@ A BED file containing the coordinates of potential barcode regions, i.e. a SNP-c
 
 ## Usage
 
-`bamboozle.py --barcode -f <REFERENCE> --sortbam <BAMFILE1> <BAMFILE2> <...> -o <OUTFILE> [--window_size <X>] [--primer_size <Y>]`
+`bamboozle.py --barcode -f <REFERENCE> --sortbam <BAMFILE1> <BAMFILE2> <...> -o <OUTFILE> [-q <QUALITY>] [--window_size <X>] [--primer_size <Y>]`
 
 Optional flags:
 * `--window_size` - Size of window to scan for SNPs (inc. both forward and reverse primers)
 * `--primer_size` - Desired size of primer sites
+* `-q` - Desired quality filtering threshold for SNPs
