@@ -5,7 +5,7 @@
 * [make_plot](#make_plot)  
 * [make_plot_wholefile_3col](#make_plot_wholefile_3col)  
 * [pandas_fst_plot](#pandas_fst_plot)  
-
+* [SVCaller](#SVCaller)
 ## Bamboozle  
 
 ### Usage  
@@ -245,3 +245,5 @@ CHROM,POS,VALUE
 -y/--yaxis <COLUMNNAME>   Name of the column in the csv file that will be the values in the
                           y axis in the plot.  
 ```    
+
+### SVCaller
