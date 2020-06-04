@@ -119,6 +119,15 @@ BarcodeSearch:
                       of barcode
 -o OUTFILE, --outfile OUTFILE
                       Output filename
+
+SVCaller:
+  --lof                 Run loss-of-function pipeline
+  -GFF REFERENCE_GFF, --reference_gff REFERENCE_GFF
+                        Reference GFF with gene models for the reference
+                        genome
+  -M MASKING, --masking MASKING
+                        Masks found SVs by subtracting SVs found for e.g.
+                        additional reads used to correct an assembly
 ``` 
 
 ## Utility scripts  
