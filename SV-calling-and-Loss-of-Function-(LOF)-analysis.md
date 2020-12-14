@@ -14,6 +14,6 @@
 | **4** | `FixMateInformation`| [GATK](https://gatk.broadinstitute.org/hc/en-us)  | BAM | BAM |   |
 | **5** | `index`| [`samtools`](http://www.htslib.org/doc/samtools.html) | BAM | BAI |   |
 | **6** | `ValidateSamFile` | [GATK](https://gatk.broadinstitute.org/hc/en-us) | BAM | BAM |   |
-| **7** | `HaplotypeCaller` | [GATK](https://gatk.broadinstitute.org/hc/en-us) | BAM | VCF |'-G', 'StandardAnnotation',	'-G', 'StandardHCAnnotation',		'-ERC', 'GVCF'|
-| **8** | `intersect` | [bedtools](https://bedtools.readthedocs.io/en/latest/) | VCF | VCF | '-v','-b', '-sorted', '-header' (Optional) |
+| **7** | `HaplotypeCaller` | [GATK](https://gatk.broadinstitute.org/hc/en-us) | BAM | VCF | `-G StandardAnnotation`, `-G StandardHCAnnotation`, `-ERC GVCF`|
+| **8** | `intersect` | [bedtools](https://bedtools.readthedocs.io/en/latest/) | VCF | VCF | `-v`, `-b`, `-sorted`, `-header` (Optional) |
 | **9** | '-lof` | [SnpEff](https://pcingola.github.io/SnpEff/se_introduction/) | VCF | VCF | SnpEff database in Bamboozle/data/snpeff/Smarinoi.v112 |
