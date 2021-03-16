@@ -15,3 +15,7 @@ Optional flags:
 * `--window_size` - Size of window to scan for SNPs (inc. both forward and reverse primers)
 * `--primer_size` - Desired size of primer sites
 * `-q` - Desired quality filtering threshold for SNPs
+
+## Pipeline flowchart
+
+![BamboozleFlowChart](https://user-images.githubusercontent.com/17095894/111293182-48614180-8649-11eb-8a11-8eaff1daedc7.png)
