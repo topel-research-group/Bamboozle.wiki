@@ -33,7 +33,7 @@ i.e. If the input file `infile.bam` is in the directory `sample1/`, Bamboozle wi
 
 ```
 bamboozle.py barcode -f <ref> -b <bam1> <bam2> ... <bamN> -o <prefix> --ploidy {haploid | diploid} \
-[-q <quality> --window_size <window_size> --primer_size <primer_size> -t <threads> --resume -v]
+[-q <quality> --window_size <window_size> --primer_size <primer_size> --badcov <badcov> -t <threads> --resume -v]
 ```
 |  Required flags   |                                                                         |
 |-------------------|-------------------------------------------------------------------------|
@@ -47,6 +47,7 @@ bamboozle.py barcode -f <ref> -b <bam1> <bam2> ... <bamN> -o <prefix> --ploidy {
 | `-q, --quality` | Quality score filtering threshold for variants                                         |    20   |
 | `--window_size` | Size of window to scan for variants (inc. terminal conserved regions ['primer sites']) |   500   |
 | `--primer_size` | Size of desired conserved regions at each end of the variable region                   |    21   |
+| `--badcov`      | Number of high/low coverage bases allowed per window                                   |    10   |
 | `-t, --threads` | Number of threads for parallelisation                                                  |     1   |
 | `--resume`      | If a run is interrupted, use this flag to resume                                       |     -   |
 | `-v, --verbose` | Run in verbose mode                                                                    |     -   |
