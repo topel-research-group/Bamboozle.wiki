@@ -1,12 +1,13 @@
 # Using Bamboozle to identify regions suitable for barcoding between samples
 
+## Preparation
+
 Tools used:
 * Samtools version 1.12
 * BCFtools version 1.12
 * GATK version 4.1.8.0
 * Bowtie2 version 2.3.4.3
 
-# Preparation
 1.) Prepare the relevant index files for your reference genome file using samtools and GATK
 ```
 samtools faidx reference.fasta
@@ -138,7 +139,7 @@ Note: All files for a single sample should be in the same (sub)directory; whiche
 | sample_sorted.1.vcf.gz     |    N     |    Y     | Compressed variant-calling file for second phased BAM     |
 | sample_sorted.1.vcf.gz.csi |    N     |    Y     | Index file for variant-calling file for second phased BAM |
 
-# Running Bamboozle
+## Running Bamboozle
 
 Tools used:
 * Python 3
@@ -172,7 +173,7 @@ bamboozle.py barcode -f reference.fasta \
 | `-t, --threads` | Number of threads for parallelisation                                                  |     1   |
 | `--resume`      | If a run is interrupted, use this flag to resume                                       |     -   |
 
-# Output
+## Output
 
 |        File             |                                          Description                                                     |
 |-------------------------|----------------------------------------------------------------------------------------------------------|
