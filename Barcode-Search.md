@@ -6,7 +6,7 @@ Tools used:
 * GATK version 4.1.8.0
 * Bowtie2 version 2.3.4.3
 
-## Preparation
+# Preparation
 1.) Prepare the relevant index files for your reference genome file using samtools and GATK
 ```
 samtools faidx reference.fasta
@@ -29,7 +29,7 @@ samtools phase -b sample_sorted sample_sorted.bam
 samtools index sample_sorted.0.bam sample_sorted.0.bai
 samtools index sample_sorted.1.bam sample_sorted.1.bai
 ```
-3a.) Run the GATK variant calling pipeline for either a haploid...
+3a.) For each of your samples, run the GATK variant calling pipeline for either a haploid...
 ```
 INFILE1=sample_sorted.bam
 INFILE2=sample.ReadGroups
@@ -110,28 +110,69 @@ for i in "" .0 .1; do
         bcftools index --threads $NSLOTS $OUTFILE3
 done
 ```
-4.)
+You should now have the following files:
 
+**One per analysis**
+|            File            | Haploid? | Diploid? |               Description                 |
+|----------------------------|----------|----------|-------------------------------------------|
+| reference.fasta            |    Y     |    Y     | Reference genome sequence in FASTA format |
+| reference.fasta.fai        |    Y     |    Y     | Index file for the reference FASTA        |
+| reference. dict            |    Y     |    Y     | Dictionary file for the reference FASTA   |
 
-## Input
+**One per sample being analysed**  
+Note: All files for a single sample should be in the same (sub)directory; whichever directory `sample_sorted.bam` is in, Bamboozle will look for all other files related to that sample in that directory.
+|            File            | Haploid? | Diploid? |                       Description                         |
+|----------------------------|----------|----------|-----------------------------------------------------------|
+| sample_sorted.bam          |    Y     |    Y     | Unphased read mapping file (sorted)                       |
+| sample_sorted.bai          |    Y     |    Y     | Index file for unphased BAM file                          |
+| sample_sorted.vcf.gz       |    Y     |    Y     | Compressed variant-calling file for unphased BAM          |
+| sample_sorted.vcf.gz.csi   |    Y     |    Y     | Index file for variant-calling file for unphased BAM      |
+|----------------------------|----------|----------|-----------------------------------------------------------|
+| sample_sorted.0.bam        |    N     |    Y     | First phased read mapping file (sorted)                   |
+| sample_sorted.0.bai        |    N     |    Y     | Index file for first phased BAM file                      |
+| sample_sorted.0.vcf.gz     |    N     |    Y     | Compressed variant-calling file for first phased BAM      |
+| sample_sorted.0.vcf.gz.csi |    N     |    Y     | Index file for variant-calling file for first phased BAM  |
+|----------------------------|----------|----------|-----------------------------------------------------------|
+| sample_sorted.1.bam        |    N     |    Y     | Second phased read mapping file (sorted)                  |
+| sample_sorted.1.bai        |    N     |    Y     | Index file for second phased BAM file                     |
+| sample_sorted.1.vcf.gz     |    N     |    Y     | Compressed variant-calling file for second phased BAM     |
+| sample_sorted.1.vcf.gz.csi |    N     |    Y     | Index file for variant-calling file for second phased BAM |
 
-|              Required              |           File format            |                       Notes                        |
-|------------------------------------|----------------------------------|----------------------------------------------------|
-| Reference genome                   |          FASTA format            |                         -                          |
-| Alignment file for each individual | Sorted BAM format - `infile.bam` | Other formats will be supported in future releases |
-  
-  
-  
-|        Optional (will be generated if not supplied)         |  File format/naming convention  |                        Notes                       |
-|-------------------------------------------------------------|---------------------------------|----------------------------------------------------|
-| Variant-calling file for each individual                    |          `infile.vcf`           |                          -                         |
-| **If diploid** - phased alignment files for each individual | `infile.0.bam` + `infile.1.bam` | Naming convention based on `samtools phase` output |
-| **If diploid** - variant-calling files for each phased BAM  | `infile.0.vcf` + `infile.1.vcf` |                          -                         |
+# Running Bamboozle
 
-Note - optional files should be in the same directory as the alignment file upon which they're based.  
-i.e. If the input file `infile.bam` is in the directory `sample1/`, Bamboozle will also look in `sample1/` for `infile.vcf`, `infile.0.bam`, `infile.1.bam`, `infile.0.vcf`, and `infile.1.vcf`
+Tools used:
+* Python 3
+* Samtools version 1.12
+* BCFtools version 1.12
+* Bedtools2 version 2.27.1
 
-## Output
+Non-standard Python packages used
+* [Levenshtein](https://maxbachmann.github.io/Levenshtein/installation.html)
+* ?
+
+1.) Run the following command:
+```
+bamboozle.py barcode -f reference.fasta \
+-b sample1_sorted.bam sample2_sorted.bam [...] \
+-o Live2Tell_p21_w500_GATK \
+--ploidy XXploid
+```
+
+|  Required flags   |                                                                     |
+|-------------------|---------------------------------------------------------------------|
+| `-f, --ref`       | Reference genome in FASTA format                                    |
+| `-b, --bamfile`   | Alignment file in BAM format (one per sample, space-separated list) |
+| `-o, --outprefix` | Prefix for output files                                             |
+| `--ploidy`        | Ploidy of the target organism (either `haploid` or `diploid`)       |
+
+| Optional flags  |                                                                                        | Default |
+|-----------------|----------------------------------------------------------------------------------------|---------|
+| `--window_size` | Size of window to scan for variants (inc. terminal conserved regions ['primer sites']) |   500   |
+| `--primer_size` | Size of desired conserved regions at each end of the variable region                   |    21   |
+| `-t, --threads` | Number of threads for parallelisation                                                  |     1   |
+| `--resume`      | If a run is interrupted, use this flag to resume                                       |     -   |
+
+# Output
 
 |        File             |                                          Description                                                     |
 |-------------------------|----------------------------------------------------------------------------------------------------------|
@@ -142,28 +183,6 @@ i.e. If the input file `infile.bam` is in the directory `sample1/`, Bamboozle wi
 | `barcoding.<date>.log`  | A log file giving details about loci identified at each step in the analysis                             |
 | `time.log`              | A log file showing the time taken for each step in the analysis                                          |
 
-## Usage
-
-```
-bamboozle.py barcode -f <ref> -b <bam1> <bam2> ... <bamN> -o <prefix> --ploidy {haploid | diploid} \
-[-q <quality> --window_size <window_size> --primer_size <primer_size> --badcov <badcov> -t <threads> --resume -v]
-```
-|  Required flags   |                                                                         |
-|-------------------|-------------------------------------------------------------------------|
-| `-f, --ref`       | Reference genome in FASTA format                                        |
-| `-b, --bamfile`   | Alignment file in BAM format (one per individual, space-separated list) |
-| `-o, --outprefix` | Prefix for output files                                                 |
-| `--ploidy`        | Ploidy of the target organism (either `haploid` or `diploid`)           |
-
-| Optional flags  |                                                                                        | Default |
-|-----------------|----------------------------------------------------------------------------------------|---------|
-| `-q, --quality` | Quality score filtering threshold for variants                                         |    20   |
-| `--window_size` | Size of window to scan for variants (inc. terminal conserved regions ['primer sites']) |   500   |
-| `--primer_size` | Size of desired conserved regions at each end of the variable region                   |    21   |
-| `--badcov`      | Number of high/low coverage bases allowed per window                                   |    10   |
-| `-t, --threads` | Number of threads for parallelisation                                                  |     1   |
-| `--resume`      | If a run is interrupted, use this flag to resume                                       |     -   |
-| `-v, --verbose` | Run in verbose mode                                                                    |     -   |
 
 ## Pipeline flowchart
 
