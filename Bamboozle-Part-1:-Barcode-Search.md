@@ -95,7 +95,7 @@ for i in "" .0 .1; do
                 -I ${INFILE2}.bam \
                 -O $INFILE3 \
                 -ERC GVCF \
-                -bamout sample.realigned.bam
+                -bamout sample.realigned${i}.bam
 
         samtools index sample.realigned${i}.bam sample.realigned${i}.bai
 
