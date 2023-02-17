@@ -1,5 +1,118 @@
 # Using Bamboozle to identify regions suitable for barcoding between samples
 
+Tools used:
+* Samtools version 1.12
+* BCFtools version 1.12
+* GATK version 4.1.8.0
+* Bowtie2 version 2.3.4.3
+
+## Preparation
+1.) Prepare the relevant index files for your reference genome file using samtools and GATK
+```
+samtools faidx reference.fasta
+gatk --java-options "-Xmx2g" CreateSequenceDictionary -R reference.fasta -O reference.dict
+```
+
+2.) Generate sorted BAM files (and associated index files) for all of your sequencing files using the bowtie2 -> samtools pipeline
+```
+bowtie2 --no-unal -x reference.fasta -1 seq.R1.fastq -2 seq.R2.fastq -S sample.sam
+
+samtools view -@ $NSLOTS -b -o sample.bam sample.sam
+rm sample.sam
+samtools sort -@ $NSLOTS -o sample_sorted.bam sample.bam
+rm sample.bam
+samtools index sample_sorted.bam sample_sorted.bai
+```
+2.5.) If investigating a diploid, phase the files using samtools phase
+```
+samtools phase -b sample_sorted sample_sorted.bam
+samtools index sample_sorted.0.bam sample_sorted.0.bai
+samtools index sample_sorted.1.bam sample_sorted.1.bai
+```
+3a.) Run the GATK variant calling pipeline for either a haploid...
+```
+INFILE1=sample_sorted.bam
+INFILE2=sample.ReadGroups
+INFILE3=sample.g.vcf.gz
+OUTFILE1=sample.vcf.gz
+OUTFILE2=sample.filtered.vcf.gz
+OUTFILE3=sample_sorted.vcf.gz
+
+gatk --java-options "-Xmx4g" AddOrReplaceReadGroups \
+        -I $INFILE1 \
+        -O ${INFILE2}.bam \
+        -LB foo \
+        -PL ILLUMINA \
+        -PU bar \
+        -SM sample
+
+samtools index ${INFILE2}.bam ${INFILE2}.bai
+
+gatk --java-options "-Xmx4g" HaplotypeCaller \
+        -R reference.fasta \
+        -I ${INFILE2}.bam \
+        -O $INFILE3 \
+        -ERC GVCF \
+        -bamout sample.realigned.bam
+
+samtools index sample.realigned.bam sample.realigned.bai
+
+gatk --java-options "-Xmx4g" GenotypeGVCFs \
+        -R reference.fasta \
+        -V $INFILE3 \
+        -O $OUTFILE1
+
+bcftools filter --threads $NSLOTS -i "%QUAL>20" -Oz -o $OUTFILE2 $OUTFILE1
+
+        ln -s $OUTFILE2 $OUTFILE3
+
+        bcftools index --threads $NSLOTS $OUTFILE3
+done
+```
+3b.) ... or a diploid
+```
+for i in "" .0 .1; do
+        INFILE1=sample_sorted${i}.bam
+        INFILE2=sample${i}.ReadGroups
+        INFILE3=sample${i}.g.vcf.gz
+        OUTFILE1=sample${i}.vcf.gz
+        OUTFILE2=sample${i}.filtered.vcf.gz
+        OUTFILE3=sample_sorted${i}.vcf.gz
+
+        gatk --java-options "-Xmx4g" AddOrReplaceReadGroups \
+                -I $INFILE1 \
+                -O ${INFILE2}.bam \
+                -LB foo \
+                -PL ILLUMINA \
+                -PU bar \
+                -SM sample
+
+        samtools index ${INFILE2}.bam ${INFILE2}.bai
+
+        gatk --java-options "-Xmx4g" HaplotypeCaller \
+                -R reference.fasta \
+                -I ${INFILE2}.bam \
+                -O $INFILE3 \
+                -ERC GVCF \
+                -bamout sample.realigned.bam
+
+        samtools index sample.realigned${i}.bam sample.realigned${i}.bai
+
+        gatk --java-options "-Xmx4g" GenotypeGVCFs \
+                -R reference.fasta \
+                -V $INFILE3 \
+                -O $OUTFILE1
+
+        bcftools filter --threads $NSLOTS -i "%QUAL>20" -Oz -o $OUTFILE2 $OUTFILE1
+
+        ln -s $OUTFILE2 $OUTFILE3
+
+        bcftools index --threads $NSLOTS $OUTFILE3
+done
+```
+4.)
+
+
 ## Input
 
 |              Required              |           File format            |                       Notes                        |
