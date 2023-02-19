@@ -1,7 +1,30 @@
 # Analysing amplicon sequencing data to quantify Bamboozle-derived barcodes
 
 ## Trim the input data
+Tools used (example):
+* Cutadapt version 3.2
+* FastQC version 0.11.9
 
-## Quantification
+As per good practice, perform quality control on the data, being sure to trim off adapters and primer sequences, and check the quality of the resultant sequences.
+
+## Pre-merging reads (optional)
+Tools used:
+* BBmerge (part of BBmap version 38.86)
+
+Depending on your barcode and sequencing strategy, read merging can either be performed via BBmerge, or in the subsequent dada2 quantification step (see below).  
+With a long barcode and a short read pair overlap, we opted for BBmerge, retaining fewer reads but fewer false positives, but your mileage may vary.
+```
+bbmerge.sh in1=sample.R1.trimmed.fastq.gz in2=sample.R2.trimmed.fastq.gz out=sample.merged.fastq.gz outu1=sample.unmerged.R1.fastq.gz outu2=sample.unmerged.R2.fastq.gz
+```
+
+## Denoising reads (dada2 only)
+Input the relevant file paths into the following R script, then run: [rundada2.PE.R](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/BarcodeQuantification/rundada2.PE.R).  
+As is, the script assumes your forward and reverse reads are named `sample.R1.trimmed.fastq.gz` and `sample.R2.trimmed.fastq.gz`, respectively. If not, adjust this in the script before continuing.
+
+## Denoising reads (BBmerged reads -> dada2)
+Input the relevant file paths into the following R script, then run: [rundada2.BBmerged.R](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/BarcodeQuantification/rundada2.BBmerged.R).  
+As is, the script assumes your reads are named `sample.merged.fastq.gz`. If not, adjust this in the script before continuing.
+
+## Quantification of reads 
 
 ## Visualisation
