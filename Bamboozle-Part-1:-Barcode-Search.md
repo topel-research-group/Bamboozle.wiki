@@ -184,6 +184,7 @@ bamboozle.py barcode -f reference.fasta \
 | `barcoding.<date>.log`  | A log file giving details about loci identified at each step in the analysis                             |
 | `time.log`              | A log file showing the time taken for each step in the analysis                                          |
 
+Once you've sequenced one of these barcodes, proceed to [quantification](https://github.com/topel-research-group/Bamboozle/wiki/Bamboozle-Part-2:-Barcode-Quantification).
 
 ## Pipeline flowchart
 
