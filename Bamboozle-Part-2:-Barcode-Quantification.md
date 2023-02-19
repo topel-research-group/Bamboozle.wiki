@@ -24,7 +24,7 @@ Tools used:
 Input the relevant file paths into the following R script, then run: [rundada2.PE.R](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/BarcodeQuantification/rundada2.PE.R).  
 As is, the script assumes your forward and reverse reads are named `sample.R1.trimmed.fastq.gz` and `sample.R2.trimmed.fastq.gz`, respectively. If not, adjust this in the script before continuing.
 
-## BBmerged reads -> dada2
+### BBmerged reads -> dada2
 Input the relevant file paths into the following R script, then run: [rundada2.BBmerged.R](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/BarcodeQuantification/rundada2.BBmerged.R).  
 As is, the script assumes your reads are named `sample.merged.fastq.gz`. If not, adjust this in the script before continuing.
 
