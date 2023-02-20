@@ -13,6 +13,12 @@ FWDPRIMER=""
 REVPRIMER=""
 
 cutadapt -a $ILLUMINA -A $ILLUMINA -g $FWDPRIMER -G $REVPRIMER -n 2 -q 28 -m 180 -o sample.R1.trimmed.fastq.gz -p sample.R2.trimmed.fastq.gz sample.R1.fastq.gz sample.R2.fastq.gz
+
+fastqc sample.R1.trimmed.fastq.gz sample.R2.trimmed.fastq.gz
+```
+The resultant FastQC files can then be summarised in an interactive plot using MultiQC:
+```
+multiqc -ip -o MultiQC_Report .
 ```
 
 ## Pre-merging reads (optional)
