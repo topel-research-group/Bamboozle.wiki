@@ -6,7 +6,14 @@ Tools used (example):
 * [FastQC version 0.11.9](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 * [MultiQC version 1.9](https://multiqc.info/)
 
-As per good practice, perform quality control on the data, being sure to trim off adapters and primer sequences, and check the quality of the resultant sequences.
+As per good practice, perform quality control on the data, being sure to trim off adapters and primer sequences, and check the quality of the resultant sequences. The specifics will ultimately depend on your own data, but as an example, we used a command like this for Cutadapt:
+```
+ILLUMINA="AGATCGGAAGAG"
+FWDPRIMER=""
+REVPRIMER=""
+
+cutadapt -a $ILLUMINA -A $ILLUMINA -g $FWDPRIMER -G $REVPRIMER -n 2 -q 28 -m 180 -o sample.R1.trimmed.fastq.gz -p sample.R2.trimmed.fastq.gz sample.R1.fastq.gz sample.R2.fastq.gz
+```
 
 ## Pre-merging reads (optional)
 Tools used:
