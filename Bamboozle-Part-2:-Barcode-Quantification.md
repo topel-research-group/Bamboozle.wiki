@@ -3,15 +3,14 @@
 This tutorial will run through how to quantity your barcodes once you have performed amplicon sequencing.  
 The steps will assume a certain file structure as used in this tutorial, but the commands can be adapted to suit your own needs.  
 
-## Setup step 
-In order to set up a directory structure for the quality control of your data, firstly make a file called `index_file.lst` within the `00_data` directory, whose first column is the names of your samples.
+## Setup step
+In order to set up a directory structure for the quality control of your data, firstly make a file called `index_file.lst` directory, whose first column is the names of your samples.
+
+Then, follow the steps below:
 ```
 # Make a directory for your data, and move into it
 mkdir 00_data
 cd 00_data
-
-# Make the index_file.lst file here, or move it into this directory
-# Make sure that the first column of index_file.lst contains the names of all samples, one per line
 
 # Define where all of the raw data is kept
 INDATA=""
@@ -23,7 +22,7 @@ while read i; do
         mkdir ${SAMPLE}
         # IMPORTANT: you may need to edit this line depending on the directory structure of your sequencing data
         cp ${INDATA}/${SAMPLE}/*/*/${SAMPLE}*.fastq.gz ${SAMPLE}/
-done < index_file.lst
+done < ../index_file.lst
 ```
 
 **Result:** You should now have a subdirectory for each of your samples, each containing two `.fastq.gz` files - forward reads, and reverse reads.
@@ -50,7 +49,7 @@ while read i; do
         cutadapt -a $ILLUMINA -A $ILLUMINA -g $FWDPRIMER -G $REVPRIMER -n 2 -q 28 -m 180 \
                 -o ${i}/${i}.R1.trimmed.fastq.gz -p ${i}/${i}.R2.trimmed.fastq.gz $FWDREADS $REVREADS
         fastqc -o ${i} ${i}/${i}.R1.trimmed.fastq.gz ${i}/${i}.R2.trimmed.fastq.gz
-done < index_file.lst
+done < ../index_file.lst
 ```
 The resultant FastQC files can then be summarised in an interactive plot using MultiQC:
 ```
@@ -70,7 +69,7 @@ With a long barcode and a short read pair overlap, we opted for BBmerge, retaini
 while read i; do
         bbmerge.sh in1=${i}/${i}.R1.trimmed.fastq.gz in2=${i}/${i}.R2.trimmed.fastq.gz \
         out=${i}/${i}.merged.fastq.gz outu1=${i}/${i}.unmerged.R1.fastq.gz outu2=${i}/${i}.unmerged.R2.fastq.gz
-done < index_file.lst
+done < ../index_file.lst
 ```
 **Result:** Each subdirectory should now contain a `.merged.fastq.gz` file of merged reads, and two files of unmerged reads - `.unmerged.R1.fastq.gz` and `.unmerged.R2.fastq.gz`.
 
