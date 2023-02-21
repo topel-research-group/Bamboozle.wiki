@@ -4,28 +4,33 @@ This tutorial will run through how to quantity your barcodes once you have perfo
 The steps will assume a certain file structure as used in this tutorial, but the commands can be adapted to suit your own needs.  
 
 ## Setup step
-In order to set up a directory structure for the quality control of your data, firstly make a file called `index_file.lst` directory, whose first column is the names of your samples.
+In order to set up a directory structure for the quality control of your data, firstly make a file called `index_file.lst` directory, whose first column is the names of your samples.  
+Then, follow the steps below.
 
-Then, follow the steps below:
+Note: This assumes that the forward read files are labelled as 'R1', and that reverse read files are labelled as 'R2'.
 ```
 # Make a directory for your data, and move into it
 mkdir 00_data
 cd 00_data
 
-# Define where all of the raw data is kept
-INDATA=""
+# Define the absolute path to where all of the raw data is kept
+INDATA="/full/path/to/raw/data"
 
-# Make a subdirectory for each sample, and copy the raw data into this subdirectory
-# (If you have a LOT of files, probably best to use symbolic links rather than making a copy of the data)
+# Make a subdirectory for each sample, and create links to the raw data in the relevant subdirectory
+# This saves space versus copying the data
 while read i; do
         SAMPLE=$(echo $i | cut -f1)
         mkdir ${SAMPLE}
-        # IMPORTANT: you may need to edit this line depending on the directory structure of your sequencing data
-        cp ${INDATA}/${SAMPLE}/*/*/${SAMPLE}*.fastq.gz ${SAMPLE}/
+
+        FWDREADS=$(find "${INDATA}/${SAMPLE}" -type f -name "*R1*fastq.gz")
+        REVREADS=$(find "${INDATA}/${SAMPLE}" -type f -name "*R2*fastq.gz")
+
+        ln -s $FWDREADS ${SAMPLE}/
+        ln -s $REVREADS ${SAMPLE}/
 done < ../index_file.lst
 ```
 
-**Result:** You should now have a subdirectory for each of your samples, each containing two `.fastq.gz` files - forward reads, and reverse reads.
+**Result:** You should now have a subdirectory for each of your samples, each containing two links to `.fastq.gz` files - forward reads, and reverse reads.
 
 ## Trim the input data
 Tools used (example):
@@ -78,7 +83,6 @@ In order to separate the reads from the downstream analysis files, here we recom
 ```
 mkdir -p ../01_dada2/infiles
 cd ../01_dada2/infiles
-
 ```
 
 ## Denoising reads
