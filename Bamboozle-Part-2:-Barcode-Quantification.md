@@ -1,23 +1,37 @@
 # Analysing amplicon sequencing data to quantify Bamboozle-derived barcodes
 
-This tutorial will run through how to quantity your barcodes once you have performed amplicon sequencing.  
-The steps will assume a certain file structure as used in this tutorial, but the commands can be adapted to suit your own needs.  
+This tutorial will run through how to quantity your barcodes once you have performed amplicon sequencing; the relevant files are found in the `scripts/BarcodeQuantification` subdirectory (also available as a `.zip` file if you don't want to clone the entire Bamboozle repository).  
+The steps below will assume a certain file structure as used in this tutorial, but the commands can be adapted to suit your own needs.  
+The `Quantification.sh` shell script will run the entire pipeline from QC to visualisation in one go. However, if you wish to perform each step individually (e.g. to inspect the output or customise settings), we present step-by-step instructions below.
+
+### Sample data
+
+We also provide sample data from our own _Skeletonema marinoi_ experiment, to demonstrate how the pipeline can be used. These files are found in the `scripts/BarcodeQuantification/sample_data` subdirectory. The readme within `BarcodeQuantification` explains these files.
+
+***
 
 ## Setup step
-In order to set up a directory structure for the quality control of your data, firstly make a file called `index_file.lst` directory, whose first column is the names of your samples.  
-Then, follow the steps below.
 
-Note: This assumes that the forward read files are labelled as 'R1', and that reverse read files are labelled as 'R2'.
+1.) Move into the `BarcodeQuantification` directory.
+
+2.) In order to set up a directory structure for the quality control of your data, firstly make a file called `index_file.lst` in this directory, whose first column is the names of your samples.
+
+3.) Make a symbolic link to your reference FASTA file, containing the barcodes for each of your samples.
 ```
-# Make a directory for your data, and move into it
+ln -s /path/to/myreference.fasta reference.fasta
+```
+4.) Make a directory for your data, and move into it.
+```
 mkdir 00_data
 cd 00_data
-
-# Define the absolute path to where all of the raw data is kept
+```
+5.) Define the **absolute** path to where all of the raw data is kept.
+```
 INDATA="/full/path/to/raw/data"
+```
 
-# Make a subdirectory for each sample, and create links to the raw data in the relevant subdirectory
-# This saves space versus copying the data
+6.) Make a subdirectory for each sample, and create links to the raw data in the relevant subdirectory. This saves space versus copying the data.
+```
 while read i; do
         SAMPLE=$(echo $i | cut -f1)
         mkdir ${SAMPLE}
@@ -38,16 +52,19 @@ Tools used (example):
 * [FastQC version 0.11.9](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
 * [MultiQC version 1.9](https://multiqc.info/)
 
-As per good practice, perform quality control on the data, being sure to trim off adapters and primer sequences, and check the quality of the resultant sequences. The specifics will ultimately depend on your own data, but as an example, we used a command like this for Cutadapt:
-```
-# Define the adapters and primers to trim off
-ILLUMINA="AGATCGGAAGAG"
-FWDPRIMER=""
-REVPRIMER=""
+As per good practice, perform quality control on the data, being sure to trim off adapters and primer sequences, and check the quality of the resultant sequences. The specifics will ultimately depend on your own data, but as an example, we used this pipeline:
 
-# Trim each pair of read files, and produce a FastQC summary file
-# Note: the -a/-A flags refer to 3' adapters, the -g/-G flags refer to 5' primers, and -n 2 tells cutadapt to remove two sequences (i.e. adapter AND primer)
-# Parameters for quality (-q) and minimum length (-m) can be adjusted according to your requirements)
+1.) Define the adapters and primers to trim off (examples below are from our _S. marinoi_ experiment).
+```
+ILLUMINA="AGATCGGAAGAG"
+FWDPRIMER="AGGYTTCGCCTCCTCAAAC"
+REVPRIMER="GGCACGATGCACACGCAAAG"
+```
+
+2.) Trim each pair of read files, and produce a FastQC summary file
+* Note: the `-a`/`-A` flags refer to 3' adapters, the `-g`/`-G` flags refer to 5' primers, and `-n 2` tells cutadapt to remove two sequences (i.e. adapter AND primer)
+* Parameters for quality (`-q`) and minimum length (`-m`) can be adjusted according to your requirements)
+```
 while read i; do
         FWDREADS=$(ls ${i}/${i}*R1*fastq.gz)
         REVREADS=$(ls ${i}/${i}*R2*fastq.gz)
@@ -69,7 +86,7 @@ Tools used:
 * [BBmerge (part of BBmap version 38.86)](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/installation-guide/) (requires Java)
 
 Depending on your barcode and sequencing strategy, read merging can either be performed via BBmerge, or in the subsequent dada2 quantification step (see below).  
-With a long barcode and a short read pair overlap, we opted for BBmerge, retaining fewer reads but fewer false positives, but your mileage may vary.
+With a long barcode and a short read pair overlap, we opted for BBmerge, retaining fewer reads while getting fewer false positives, but your mileage may vary.
 ```
 while read i; do
         bbmerge.sh in1=${i}/${i}.R1.trimmed.fastq.gz in2=${i}/${i}.R2.trimmed.fastq.gz \
@@ -79,10 +96,19 @@ done < ../index_file.lst
 **Result:** Each subdirectory should now contain a `.merged.fastq.gz` file of merged reads, and two files of unmerged reads - `.unmerged.R1.fastq.gz` and `.unmerged.R2.fastq.gz`.
 
 ## Setup step
-In order to separate the reads from the downstream analysis files, here we recommend making a new subdirectory for the next steps of the analysis, and symbolic linking to the relevant files.
+1.) Move back up into the `BarcodeQuantification` directory for the next step
 ```
-mkdir -p ../01_dada2/infiles
-cd ../01_dada2/infiles
+cd ..
+```
+2.) Define whether you already performed read merging using BBmerge, or whether you'll perform it in the next step with dada2.
+```
+# Either...
+
+MERGE="bbmerge"
+
+# ... or...
+
+MERGE="dada2"
 ```
 
 ## Denoising reads
@@ -90,25 +116,20 @@ Tools used:
 * [dada2 version 1.26.0](https://benjjneb.github.io/dada2/dada-installation.html)
 
 The script required for the next step is dependent on whether you ran BBmerge or not.  
-In either case, if you've followed the tutorial to this point, the `path` variable in the script should be set to `../00_data`.
+In either case, the formatting of these scripts borrows heavily from [the nf-core/ampliseq pipeline](https://nf-co.re/ampliseq).
 
 **Important:** Your reference fasta file (which the script expects to be called `reference.fasta`, though this can be adjusted) should have headers formatted as `>ID Genus species`, [as described under Formatting Custom Databases in the dada2 manual](http://benjjneb.github.io/dada2/training.html). In our case, as we're working with intraspecific barcodes, we replace the `species` with `strain_allele` (e.g. `>strain1_1 MySpecies strain1_1`).
 
-The formatting of these scripts borrows heavily from [the nf-core/ampliseq pipeline](https://nf-co.re/ampliseq).
-
-### dada2 only
-Download the [rundada2.PE.R](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/BarcodeQuantification/rundada2.PE.R) file, edit the script to include the relevant file paths, then run the R script:
+The script currently assumes that you used the naming conventions implemented above, but this can be changed within the R scripts.
 ```
-Rscript rundada2.PE.R
+if [ $MERGE == "dada2" ]
+then
+        Rscript rundada2.PE.R
+elif [ $MERGE == "bbmerge" ]
+then
+        Rscript rundada2.BBmerged.R
+fi
 ```
-As is, the script assumes your forward and reverse reads are named `sample.R1.trimmed.fastq.gz` and `sample.R2.trimmed.fastq.gz`, respectively. If not, adjust this in the script before continuing.
-
-### BBmerged reads -> dada2
-Download the [rundada2.BBmerged.R](https://github.com/topel-research-group/Bamboozle/blob/master/scripts/BarcodeQuantification/rundada2.BBmerged.R) file, edit the script to include the relevant file paths, then run the R script:
-```
-Rscript rundada2.BBmerged.R
-```
-As is, the script assumes your reads are named `sample.merged.fastq.gz`. If not, adjust this in the script before continuing.
 
 **Result of dada2 analysis:** Regardless of which of the scripts you use, you should have an output directory (name defined by you in the script) containing the following:
 |                        |                                                                                                                      |
@@ -122,33 +143,19 @@ As is, the script assumes your reads are named `sample.merged.fastq.gz`. If not,
 | `logs/`                | Directory containing logfiles and `.rds` files for each step in the pipeline, to resume analyses in case of failures |
 | **`strain_table.tsv`** | **Quantities of each ASV found in each sample, including exact matches to the reference database**                   |
 
-## Quantification of reads
-
-We can parse `strain_table.tsv` to get a per-sequence quantification file.  
-As the file contains expected strains as well as unexpected ASVs, we use `grep` to get out the sequences we need, assuming we named our barcodes with a shared, consistent pattern (this filtering can also be performed within the R script using `grepl`).
-
-```
-# Define the results directory from dada2 (the directory you defined as `outpath` in the script)
-OUTDIR=""
-
-# Define how many samples you've analysed
-SAMPLENO=
-
-# Define a shared string among your barcode names so that you only get the known barcodes
-BARCODEPATTERN=""
-
-# Make a directory to store the new result files
-mkdir Quantification
-
-# Now we loop through `strain_table.tsv` column by column and create new, per-sample quantification files
-for i in $( eval echo {2..$(($SAMPLENO + 1))} ); do
-        SAMPLE=$(head -n1 ${OUTDIR}/strain_table.tsv | cut -f${i})
-        echo -e "Barcode\tTotal" > Quantification/${SAMPLE}.quantification.tsv
-        tail -n+2 ${OUTDIR}/strain_table.tsv | cut -f1,${i} | grep $BARCODEPATTERN >> Quantification/${SAMPLE}.quantification.tsv
-done
-```
-
-**Result:** A `Quantification` directory containing one file per sample, containing that sample's barcode frequencies.
-
 ## Visualisation
-Visualisation script currently available [here](https://github.com/Bearstar85/Cu_evolution/tree/master/Barcodes/Barcoding_C12W1).
+We can now visualise the results contained within `strain_table.tsv` using the `Barcode_analysis.R` R script.
+
+**Note:** If you're running this analysis using the sample data, ensure that `Allele_indexing.txt` and `Indexing.txt` have been copied into the `BarcodingQuantification` directory before continuing.
+
+**Important:** This script is currently set up for use with the *S. marinoi* C12W1 barcode, as described in the publication associated with this repository. However, it can be used as a template for analyses of other species and barcodes.
+
+1.) Make a new directory for the results of `Barcode_analysis.R`.
+```
+mkdir 02_plots
+cd 02_plots
+```
+2.) Run the analysis script.
+```
+Rscript ../Barcode_analysis.R
+```
