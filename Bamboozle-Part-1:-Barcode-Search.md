@@ -1,5 +1,10 @@
 # Using Bamboozle to identify regions suitable for barcoding between samples
 
+## A note on runtimes
+Both the variant calling and the Bamboozle sections of this pipeline can be time-consuming, depending on the number and size of samples.
+* Running GATK on one strain (i.e. diploid dataset plus two phased datasets) took around 24 hours total on 20 CPU cores.
+* Running Bamboozle on 54 _Skeletonema marinoi_ datasets took around 16.5 hours on 40 CPU cores.
+
 ## Preparation
 
 Tools used:
